@@ -4,7 +4,7 @@
 
 ## Examples
 
-[Code example, working with GPIO](https://github.com/gloveboxes/AzureSphereDevX/tree/main/examples/gpio_example)
+[Code example, working with GPIO](https://github.com/Azure-Sphere-DevX/AzureSphereDevX.Examples/tree/master/gpio_example)
 
 ---
 

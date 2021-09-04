@@ -30,7 +30,7 @@ The DevX library is built from the [Azure Sphere samples](https://github.com/Azu
 
 The DevX library design is context-based, you declare a context and implement a context handler (or callback). See the [Encapsulate Pattern](https://accu.org/journals/overload/12/63/kelly_246/), it's a fair description of how this library works.
 
-There are examples of each context in the [examples folder](https://github.com/gloveboxes/AzureSphereDevX/tree/main/examples) of this repo.
+There are examples of each context in the [examples folder](https://github.com/Azure-Sphere-DevX/AzureSphereDevX.Examples/tree/master) of this repo.
 
 The library prefixes all file names, functions, structures, and enums with DX_ or dx_ to avoid clashes with existing code and file names.
 
