@@ -4,7 +4,7 @@
 
 ## Examples
 
-[Code example, sending messages](https://github.com/Azure-Sphere-DevX/AzureSphereDevX.Examples/tree/master/send_message/main.c)
+[Code example, sending messages](https://github.com/Azure-Sphere-DevX/AzureSphereDevX.Examples/tree/master/azure_send_message)
 
 ---
 
