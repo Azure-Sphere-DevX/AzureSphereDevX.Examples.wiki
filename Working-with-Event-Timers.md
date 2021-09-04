@@ -4,7 +4,7 @@
 
 ## Examples
 
-[Code example, working with Event Timers](https://github.com/gloveboxes/AzureSphereDevX/blob/main/examples/timer_example/main.c)
+[Code example, working with Event Timers](https://github.com/Azure-Sphere-DevX/AzureSphereDevX.Examples/tree/master/timer_example/main.c)
 
 ---
 

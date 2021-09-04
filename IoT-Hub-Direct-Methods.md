@@ -4,7 +4,7 @@
 
 ## Examples
 
-[Code example, working with Direct Methods](https://github.com/gloveboxes/AzureSphereDevX/blob/main/examples/direct_methods/main.c)
+[Code example, working with Direct Methods](https://github.com/Azure-Sphere-DevX/AzureSphereDevX.Examples/tree/master/direct_methods/main.c)
 
 ---
 

@@ -4,7 +4,7 @@
 
 ## Examples
 
-[Code example, working with Device Twins](https://github.com/gloveboxes/AzureSphereDevX/blob/main/examples/device_twins/main.c)
+[Code example, working with Device Twins](https://github.com/Azure-Sphere-DevX/AzureSphereDevX.Examples/tree/master/device_twins/main.c)
 
 ---
 
