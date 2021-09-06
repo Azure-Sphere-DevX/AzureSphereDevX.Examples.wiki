@@ -6,7 +6,7 @@
 
 ## Install the Azure Sphere SDK
 
-These tools and the examples in the AzureSphereDevX.Examples folder assume the **latest Azure Sphere SDK** is installed on your computer and the new **CLI V2** is enabled.
+These tools and the examples in the AzureSphereDevX.Examples folder assume the **latest** [Azure Sphere SDK](https://docs.microsoft.com/azure-sphere/install/overview) is installed on your computer and the new **CLI V2** is enabled.
 
 ## Install PowerShell
 
