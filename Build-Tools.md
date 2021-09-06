@@ -58,7 +58,7 @@ To install the GCC ARM compiler, follow these steps:
 
 ## Update Config tool
 
-The Update Config tool updates all projects in the Examples folder to the latest TOOLS_REVISION and TARGET_API_SET that is install on your computer.
+The Update Config tool updates all projects in the AzureSphereDevX.Examples folder to the latest TOOLS_REVISION and TARGET_API_SET that is install on your computer.
 
 The CMakeLists.txt file for each project has an include statement to the cmake/azsphere_config.cmake file. 
 
