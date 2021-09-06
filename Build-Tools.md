@@ -84,4 +84,18 @@ The update_config.ps1 tool updates the azsphere_config.cmake for each project.
 
 ## Build All
 
-The Build All tool builds all the examples in the \AzureSphereDevX.Examples folder.
+The **Build All** tool builds all the examples in the \AzureSphereDevX.Examples folder.
+
+The **Build All** tool assumes the Azure Sphere toolchains are installed in their default locations, noting the above manual installation notes for the GNU Arm Embedded Toolchain.
+
+To run the Build All tool, follow these steps:
+
+1. Open command prompt
+1. Navigate to the AzureSphereDevX.Examples folder
+1. Run the tool.
+  ```pwsh
+  pwsh .\tools\build-tools\build_all.ps1
+  ```
+
+Note the completion status message to ensure all examples built correctly. The Build All tool will halt on the first error encountered.
+ 
