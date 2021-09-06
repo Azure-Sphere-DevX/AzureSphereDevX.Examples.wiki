@@ -21,7 +21,7 @@ The CMakeLists.txt file for each project has an include statement to the cmake/a
 include(cmake/azsphere_config.cmake)
 ```
 
-The azsphere_config.cmake file contains the following two commands:
+The azsphere_config.cmake file contains the following two configuration commands:
 
 ```cmake
 azsphere_configure_tools(TOOLS_REVISION "nn.nn")
