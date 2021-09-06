@@ -4,6 +4,10 @@
 - The **Update Config** tool should be run first to update all the projects in the AzureSphereDevX.Examples folder.
 - The **Build All** tool should be run after the **Update Config** tool. The Build All tool will do a command line build of all the projects in AzureSphereDevX.Examples folder.
 
+## Install the Azure Sphere SDK
+
+These tools assume the latest Azure Sphere SDK is installed and the new **CLI V2** is enabled.
+
 ## Install PowerShell
 
 - Install latest PowerShell:
