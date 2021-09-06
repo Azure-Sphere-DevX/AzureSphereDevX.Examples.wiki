@@ -29,6 +29,8 @@ Add the directory containing ninja.exe to your PATH environment variable. To fin
 
 ### Linux
 
+On Linux, install the CMake and Ninja applications using the following command.
+
 ```bash
 sudo apt install cmake ninja-build
 ```
