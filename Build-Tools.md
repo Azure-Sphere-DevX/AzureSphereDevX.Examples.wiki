@@ -10,10 +10,10 @@ These tools and the examples in the AzureSphereDevX.Examples folder assume the *
 
 ## Install PowerShell
 
-- Install latest version of PowerShell on your computer.
+Install latest version of PowerShell on your computer.
 
-  - [Linux](https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell-core-on-linux)
-  - [Windows](https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell-core-on-windows)
+- [Linux](https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell-core-on-linux)
+- [Windows](https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell-core-on-windows)
 
 ## Install CMake and Ninja
 
