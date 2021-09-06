@@ -46,7 +46,18 @@ sudo apt install cmake ninja-build
 
 ## Install the GNU Arm Embedded Toolchain for Azure Sphere real-time apps
 
-There are real-time applications examples in the AzureSphereDevX.Examples folder. On Linux, you need to manually install the GNU Arm Embedded Toolchain. The Build All tool assumes the installation location is in the **opt** folder.
+There are real-time applications examples in the AzureSphereDevX.Examples folder. 
+
+### Windows
+
+Install the GNU Arm Embedded Toolchain for Windows.
+
+1. Download the [GNU Arm Embedded Toolchain for Windows](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads).
+1. Install the GNU Arm Embedded Toolchain
+
+### Linux
+
+On Linux, you need to manually install the GNU Arm Embedded Toolchain. The Build All tool assumes the installation location is in the **opt** folder.
 
 To install the GCC ARM compiler, follow these steps:
 
