@@ -1,5 +1,5 @@
 1. [Home](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki)
-1. [Build Tools](Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/Build-Tools)
+1. [Build Tools](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/Build-Tools)
 1. [Adding the DevX library](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/Adding-the-DevX-Library)
 1. [Azure IoT Hub Messaging](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/IoT-Hub-Sending-messages)
 1. [Azure IoT Hub Device Twins](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/IoT-Hub-Device-Twins)
