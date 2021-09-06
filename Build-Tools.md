@@ -1,6 +1,15 @@
 # Build Tools
 
+## Purpose
+
+The purpose of the update and build tools is to ensure the examples in this repo are updated to use the latest/current Azure Sphere SDK installed on your computer.
+
+## Supported platforms
+
 - The PowerShell build tools are supported on Linux and Windows.
+
+## Introduction
+
 - The **Update Config** tool should be run first to update all the projects in the **AzureSphereDevX.Examples** folder to the latest Azure Sphere Target API and Toolset revision.
 - The **Build All** tool should be run after the **Update Config** tool. The Build All tool will do a command line build of all the projects in **AzureSphereDevX.Examples** folder.
 
