@@ -28,11 +28,12 @@ Add the directory containing ninja.exe to your PATH environment variable. To fin
 sudo apt install cmake ninja-build
 ```
 
-## Install the GCC ARM compiler for Azure Sphere real-time apps
+## Install the GNU Arm Embedded Toolchain for Azure Sphere real-time apps
 
-There are real-time applications examples in the AzureSphereDevX.Examples folder. On Linux, you need to manually install the GCC ARM compiler. The Build All tool assumes the installation location is in the **opt** folder.
+There are real-time applications examples in the AzureSphereDevX.Examples folder. On Linux, you need to manually install the GNU Arm Embedded Toolchain. The Build All tool assumes the installation location is in the **opt** folder.
 
 To install the GCC ARM compiler, follow these steps:
+
 1. Download the [GNU Arm Embedded Toolchain](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads). At the time of writing this is Version gcc-arm-none-eabi-10.3-2021.07-x86_64-linux.tar.bz2.
 1. Install the downloaded package. The following installs the toolchain in the /opt directory.
   ```bash
@@ -40,8 +41,13 @@ To install the GCC ARM compiler, follow these steps:
   ```
 1. Update your path. Open ~/.bashrc and add to the end.
   ```text
-  export PATH=$PATH:/opt/gcc-arm-none-eabi-10.3-2021.07-major/bin
+  export PATH=$PATH:/opt/gcc-arm-none-eabi-10.3-2021.07/bin
   ```
+1. Optional: The real-time core debugger relies on the libncurses.so.5 library. Depending on your system setup, this library may already be install, if not, then run the following commands.
+  ```bash
+  sudo add-apt-repository universe
+  sudo apt-get install libncurses5
+```
 
 ## Update Config tool
 
