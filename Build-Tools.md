@@ -22,8 +22,11 @@ include(cmake/azsphere_config.cmake)
 ```
 
 The azsphere_config.cmake file contains the following two commands:
-- azsphere_configure_tools(TOOLS_REVISION "nn.nn")
-- azsphere_configure_api(TARGET_API_SET "nn")
+
+```cmake
+azsphere_configure_tools(TOOLS_REVISION "nn.nn")
+azsphere_configure_api(TARGET_API_SET "nn")
+```
 
 The update_config.ps1 tool updates the azsphere_config.cmake for each project.
 
