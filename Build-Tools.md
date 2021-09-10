@@ -2,16 +2,74 @@
 
 ## Purpose
 
-The purpose of the update and build tools is to ensure the examples in this repo are updated to use the latest/current Azure Sphere SDK installed on your computer.
+The purpose of the update and build tools is to ensure the examples in this repo are updated to match the Azure Sphere SDK installed on your computer.
 
 ## Supported platforms
 
-- The PowerShell build tools are supported on Linux and Windows.
+The PowerShell build tools are supported on Linux and Windows.
 
 ## Introduction
 
-- The **Update Config** tool should be run first to update all the projects in the **AzureSphereDevX.Examples** folder to the latest Azure Sphere Target API and Toolset revision.
-- The **Build All** tool should be run after the **Update Config** tool. The Build All tool will do a command line build of all the projects in **AzureSphereDevX.Examples** folder.
+- **Update Config:** Run the *update_config* tool to update the *azsphere_config.cmake* configuration file for each project in the **AzureSphereDevX.Examples** folder. The update_config tool updates the Target API and Toolset revision in the *azsphere_config.cmake* configuration file to match the Azure Sphere SDK installed on your computer.
+- **Build All:** Run the build_all tool after the **Update Config** tool. The build_all tool will build of all the projects in **AzureSphereDevX.Examples** folder. On completion, check the output of the **build_all** script to confirm success or failure of the build process.  
+
+## Software requirements
+
+For information on installing the following software on your computer, refer to the [appendix](#Appendix).
+
+1. Install the Azure Sphere SDK
+1. Install PowerShell
+1. Install CMake and Ninja
+1. Install GNU Arm Embedded Toolchain.    The *build_all* PowerShell script expects to find the toolchain at /opt/gcc-arm-none\<version>
+
+## Update Config tool
+
+The **update_config** tool updates the **TOOLS_REVISION** and **TARGET_API_SET** for all high-level projects in the **AzureSphereDevX.Examples** folder to match the Azure Sphere SDK installed on your computer.
+
+The CMakeLists.txt file for all high-level projects include a reference to cmake/azsphere_config.
+
+```cmake
+# Azure Sphere TOOLS_REVISION and TARGET_API_SET set in azsphere_config.txt
+include(cmake/azsphere_config.cmake)
+```
+
+The azsphere_config.cmake file contains the following two Azure Sphere configuration commands:
+
+```cmake
+azsphere_configure_tools(TOOLS_REVISION "nn.nn")
+azsphere_configure_api(TARGET_API_SET "nn")
+```
+
+Follow these steps to run the update_config tool:
+
+1. Open command prompt
+1. Navigate to the AzureSphereDevX.Examples folder
+1. Run the tool.
+  ```pwsh
+  pwsh .\tools\build-tools\update_config.ps1
+  ```
+
+## Build All
+
+The **Build All** tool:
+
+1. builds all the examples in the \AzureSphereDevX.Examples folder.
+1. assumes the Azure Sphere toolchains are installed in their default locations.
+
+Follow these steps to run the Build All tool:
+
+1. Open command prompt
+1. Navigate to the AzureSphereDevX.Examples folder
+1. Run the tool.
+  ```pwsh
+  pwsh .\tools\build-tools\build_all.ps1
+  ```
+
+Note the completion status message to ensure all examples built correctly. The Build All tool will halt on the first error encountered.
+
+---
+
+## Appendix
 
 ## Install the Azure Sphere SDK
 
@@ -26,7 +84,7 @@ Install latest version of PowerShell on your computer.
 
 ## Install CMake and Ninja
 
-The tools require CMake and Ninja to be installed on your computer. 
+The tools require CMake and Ninja to be installed on your computer.
 
 ### Windows
 
@@ -46,7 +104,7 @@ sudo apt install cmake ninja-build
 
 ## Install the GNU Arm Embedded Toolchain for Azure Sphere real-time apps
 
-There are real-time applications examples in the AzureSphereDevX.Examples folder. 
+There are real-time applications examples in the AzureSphereDevX.Examples folder.
 
 ### Windows
 
@@ -75,50 +133,3 @@ To install the GCC ARM compiler, follow these steps:
   sudo add-apt-repository universe
   sudo apt-get install libncurses5
 ```
-
-## Update Config tool
-
-The Update Config tool updates all projects in the AzureSphereDevX.Examples folder to the latest TOOLS_REVISION and TARGET_API_SET that is install on your computer.
-
-The CMakeLists.txt file for each project has an include statement to the cmake/azsphere_config.cmake file. 
-
-```cmake
-# Azure Sphere TOOLS_REVISION and TARGET_API_SET set in azsphere_config.txt
-include(cmake/azsphere_config.cmake)
-```
-
-The azsphere_config.cmake file contains the following two Azure Sphere configuration commands:
-
-```cmake
-azsphere_configure_tools(TOOLS_REVISION "nn.nn")
-azsphere_configure_api(TARGET_API_SET "nn")
-```
-
-The update_config.ps1 tool updates the azsphere_config.cmake for each project.
-
-### To run the Update Config tool
-
-1. Open command prompt
-1. Navigate to the AzureSphereDevX.Examples folder
-1. Run the tool.
-  ```pwsh
-  pwsh .\tools\build-tools\update_config.ps1
-  ```
-
-## Build All
-
-The **Build All** tool builds all the examples in the \AzureSphereDevX.Examples folder.
-
-The **Build All** tool assumes the Azure Sphere toolchains are installed in their default locations, noting the above manual installation notes for the GNU Arm Embedded Toolchain.
-
-To run the Build All tool, follow these steps:
-
-1. Open command prompt
-1. Navigate to the AzureSphereDevX.Examples folder
-1. Run the tool.
-  ```pwsh
-  pwsh .\tools\build-tools\build_all.ps1
-  ```
-
-Note the completion status message to ensure all examples built correctly. The Build All tool will halt on the first error encountered.
- 
