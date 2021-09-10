@@ -43,7 +43,7 @@ Follow these steps to run the update_config tool:
 1. Open command prompt
 1. Navigate to the AzureSphereDevX.Examples folder
 1. Run the tool.
-  ```powershell
+  ```PowerShell
   pwsh .\tools\build-tools\update_config.ps1
   ```
 
@@ -59,7 +59,7 @@ Follow these steps to run the Build All tool:
 1. Open command prompt
 1. Navigate to the AzureSphereDevX.Examples folder
 1. Run the tool.
-  ```pwsh
+  ```PowerShell
   pwsh .\tools\build-tools\build_all.ps1
   ```
 
@@ -127,10 +127,11 @@ To install the GCC ARM compiler, follow these steps:
   export PATH=$PATH:/opt/gcc-arm-none-eabi-10.3-2021.07/bin
   ```
 1. Optional: The real-time core debugger relies on the libncurses.so.5 library. Depending on your system setup, this library may already be install, if not, then run the following commands.
+
   ```bash
   sudo add-apt-repository universe
   sudo apt-get install libncurses5
-```
+  ```
 
 ## Installing Azure Sphere SDK and toolchains in WSL (Ubuntu 20.04)
 
