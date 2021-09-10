@@ -131,3 +131,23 @@ To install the GCC ARM compiler, follow these steps:
   sudo add-apt-repository universe
   sudo apt-get install libncurses5
 ```
+
+## Installing Azure Sphere SDK and toolchains in WSL (Ubuntu 20.04)
+
+Unsupported, but useful.
+
+> Tip: download required software from Windows. Navigate to Downloads folder, open terminal windows, then run wsl, from WSL, install the required software.
+
+1. Follow the guide to installing [Azure Sphere for Linux](https://docs.microsoft.com/azure-sphere/install/install-sdk-linux?pivots=vs-code-linux) tools.
+1. Update the PATH statement in ~/.bashrc
+
+    ```text
+    export PATH=/opt/azurespheresdk/Tools_v2:$PATH
+    export PATH=/opt/gcc-arm-none-eabi-10.3-2021.07/bin:$PATH
+    ```
+
+1. Update the PATH for current session.
+
+    ```bash
+    source ~/.bashrc
+    ```
