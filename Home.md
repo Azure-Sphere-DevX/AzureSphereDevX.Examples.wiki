@@ -1,5 +1,18 @@
 # Welcome to the Azure Sphere DevX Library wiki
 
+The AzureSphereDevX library and the AzureSphere.Examples are community maintained repositories.
+
+## Cloning and set up
+
+1. Clone the examples.
+
+    ```bash
+    git clone --recurse-submodules https://github.com/Azure-Sphere-DevX/AzureSphereDevX.Examples.git
+    ```
+1. Follow the [build tools](https://github.com/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/Build-Tools) notes to update and test build all examples.
+
+## Purpose
+
 The DevX library accelerates your development and will help to improve your developer experience building  Azure Sphere applications. The DevX library addresses many common Azure Sphere scenarios, it will help reduce the amount of code you write and improve readability and long-term application maintenance.
 
 The focus of the Azure Sphere DevX library is the communications and simplification of common scenarios when building Azure Sphere applications.
