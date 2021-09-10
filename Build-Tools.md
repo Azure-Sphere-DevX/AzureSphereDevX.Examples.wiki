@@ -1,5 +1,3 @@
-# Build Tools
-
 ## Purpose
 
 The purpose of the update and build tools is to ensure the examples in this repo are updated to match the Azure Sphere SDK installed on your computer.
