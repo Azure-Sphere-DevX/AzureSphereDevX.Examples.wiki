@@ -24,7 +24,7 @@ For information on installing the following software on your computer, refer to 
 
 The **update_config** tool updates the **TOOLS_REVISION** and **TARGET_API_SET** for all high-level projects in the **AzureSphereDevX.Examples** folder to match the Azure Sphere SDK installed on your computer.
 
-The CMakeLists.txt file for all high-level projects include a reference to cmake/azsphere_config.
+The CMakeLists.txt file for all high-level projects include a reference to cmake/azsphere_config.cmake.
 
 ```cmake
 # Azure Sphere TOOLS_REVISION and TARGET_API_SET set in azsphere_config.txt
