@@ -43,7 +43,7 @@ Follow these steps to run the update_config tool:
 1. Open command prompt
 1. Navigate to the AzureSphereDevX.Examples folder
 1. Run the tool.
-  ```pwsh
+  ```powershell
   pwsh .\tools\build-tools\update_config.ps1
   ```
 
