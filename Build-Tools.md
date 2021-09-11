@@ -135,7 +135,7 @@ To install the GCC ARM compiler, follow these steps:
 
 ## Installing Azure Sphere SDK and toolchains in WSL (Ubuntu 20.04)
 
-> Tip: download required software from Windows. Navigate to Downloads folder, open terminal windows, then run wsl, from WSL, install the required software.
+> Tip: This assumes your default WSL distro is Ubuntu 20.04. Download required software from Windows. Navigate to Downloads folder, open terminal windows, then run `wsl`, this will open Ubuntu in the Windows downloads folder. From Ubuntu, install the required software.
 
 1. Follow the guide to installing [Azure Sphere for Linux](https://docs.microsoft.com/azure-sphere/install/install-sdk-linux?pivots=vs-code-linux) tools.
 1. Update the PATH statement in ~/.bashrc
