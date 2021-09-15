@@ -4,6 +4,7 @@
 1. [Azure IoT Hub Messaging](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/IoT-Hub-Sending-messages)
 1. [Azure IoT Hub Device Twins](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/IoT-Hub-Device-Twins)
 1. [Azure IoT Hub Direct Methods](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/IoT-Hub-Direct-Methods)
+1. [Avnet IoT Connect messaging](https://github.com/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/Avnet-IoT-Connect-Usage)
 1. [Working with GPIO](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/Working-with-GPIO)
 1. [Working with UARTS](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/Working-with-UARTS)
 1. [Working with Event Timers](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/Working-with-Event-Timers)
