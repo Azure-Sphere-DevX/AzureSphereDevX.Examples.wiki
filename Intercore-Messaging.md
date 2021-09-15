@@ -25,13 +25,13 @@ GPIO context structure.
 
 ```c
 typedef struct {
-	char* rtAppComponentId;
+    char* rtAppComponentId;
     int sockFd;
-	bool initialized;
-	bool nonblocking_io;
-	void (*interCoreCallback)(void*, ssize_t message_size);
-	void* intercore_recv_block;
-	size_t intercore_recv_block_length;
+    bool initialized;
+    bool nonblocking_io;
+    void (*interCoreCallback)(void*, ssize_t message_size);
+    void* intercore_recv_block;
+    size_t intercore_recv_block_length;
 } DX_INTERCORE_BINDING;
 ```
 
