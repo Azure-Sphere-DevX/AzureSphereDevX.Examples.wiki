@@ -24,7 +24,7 @@ For information on installing the following software on your computer, refer to 
 
 The **update_config** tool updates the **TOOLS_REVISION** and **TARGET_API_SET** for all high-level projects in the **AzureSphereDevX.Examples** folder to match the Azure Sphere SDK installed on your computer.
 
-The CMakeLists.txt file for all high-level projects include a reference to cmake/azsphere_config.
+The CMakeLists.txt file for all high-level projects include a reference to cmake/azsphere_config.cmake.
 
 ```cmake
 # Azure Sphere TOOLS_REVISION and TARGET_API_SET set in azsphere_config.txt
@@ -43,7 +43,7 @@ Follow these steps to run the update_config tool:
 1. Open command prompt
 1. Navigate to the AzureSphereDevX.Examples folder
 1. Run the tool.
-  ```pwsh
+  ```PowerShell
   pwsh .\tools\build-tools\update_config.ps1
   ```
 
@@ -59,7 +59,7 @@ Follow these steps to run the Build All tool:
 1. Open command prompt
 1. Navigate to the AzureSphereDevX.Examples folder
 1. Run the tool.
-  ```pwsh
+  ```PowerShell
   pwsh .\tools\build-tools\build_all.ps1
   ```
 
@@ -127,16 +127,15 @@ To install the GCC ARM compiler, follow these steps:
   export PATH=$PATH:/opt/gcc-arm-none-eabi-10.3-2021.07/bin
   ```
 1. Optional: The real-time core debugger relies on the libncurses.so.5 library. Depending on your system setup, this library may already be install, if not, then run the following commands.
+
   ```bash
   sudo add-apt-repository universe
   sudo apt-get install libncurses5
-```
+  ```
 
 ## Installing Azure Sphere SDK and toolchains in WSL (Ubuntu 20.04)
 
-Unsupported, but useful.
-
-> Tip: download required software from Windows. Navigate to Downloads folder, open terminal windows, then run wsl, from WSL, install the required software.
+> Tip: This assumes your default WSL distro is Ubuntu 20.04. Download required software from Windows. Navigate to Downloads folder, open a Windows command prompt in the Downloads folder, run `wsl`, this will open Ubuntu in the Windows downloads folder. From Ubuntu, install the required software.
 
 1. Follow the guide to installing [Azure Sphere for Linux](https://docs.microsoft.com/azure-sphere/install/install-sdk-linux?pivots=vs-code-linux) tools.
 1. Update the PATH statement in ~/.bashrc
