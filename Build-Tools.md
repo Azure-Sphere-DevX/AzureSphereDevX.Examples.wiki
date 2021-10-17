@@ -21,7 +21,7 @@ For information on installing the following software on your computer, refer to 
 
 ## These examples are evergreen
 
-Each examples automatically updates the CMake Azure Sphere configuration to match the Azure Sphere SDK you've installed on your computer. This is fine for labs, but for production applications, setting the Azure Sphere configuration in CMake should be intentional and tested.
+Each examples automatically updates the CMake Azure Sphere configuration to match the Azure Sphere SDK you've installed on your computer. This is fine for examples, but for production applications, setting the Azure Sphere configuration in CMake should be intentional and tested.
 
 In the CMakeLists.txt file, the *auto_generate_azsphere_config* CMake function is called to generate the azsphere_configure_tools and azsphere_configure_api settings.
 
