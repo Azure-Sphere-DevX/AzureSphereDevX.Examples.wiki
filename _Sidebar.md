@@ -7,6 +7,7 @@
 1. [Avnet IoT Connect messaging](https://github.com/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/Avnet-IoT-Connect-Usage)
 1. [Working with GPIO](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/Working-with-GPIO)
 1. [Working with UARTS](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/Working-with-UARTS)
+1. [Working with PWM](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/Working-with-pwm)
 1. [Working with Event Timers](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/Working-with-Event-Timers)
 1. [Intercore Messaging](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/Intercore-Messaging)
 1. [Application termination](/Azure-Sphere-DevX/AzureSphereDevX.Examples/wiki/Application-Termination)
