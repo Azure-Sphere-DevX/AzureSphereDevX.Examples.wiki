@@ -8,7 +8,6 @@ The PowerShell build tools are supported on Linux and Windows.
 
 ## Introduction
 
-- **Update Config:** Run the *update_config* tool to update the *azsphere_config.cmake* configuration file for each project in the **AzureSphereDevX.Examples** folder. The update_config tool updates the Target API and Toolset revision in the *azsphere_config.cmake* configuration file to match the Azure Sphere SDK installed on your computer.
 - **Build All:** Run the build_all tool after the **Update Config** tool. The build_all tool will build of all the projects in **AzureSphereDevX.Examples** folder. On completion, check the output of the **build_all** script to confirm success or failure of the build process.  
 
 ## Software requirements
@@ -20,32 +19,35 @@ For information on installing the following software on your computer, refer to 
 1. Install CMake and Ninja
 1. Install GNU Arm Embedded Toolchain.    The *build_all* PowerShell script expects to find the toolchain at /opt/gcc-arm-none\<version>
 
-## Update Config tool
+## These examples are evergreen
 
-The **update_config** tool updates the **TOOLS_REVISION** and **TARGET_API_SET** for all high-level projects in the **AzureSphereDevX.Examples** folder to match the Azure Sphere SDK installed on your computer.
+Each examples automatically updates the CMake Azure Sphere configuration to match the Azure Sphere SDK you've installed on your computer. This is fine for labs, but for production applications, setting the Azure Sphere configuration in CMake should be intentional and tested.
 
-The CMakeLists.txt file for all high-level projects include a reference to cmake/azsphere_config.cmake.
+In the CMakeLists.txt file, the *auto_generate_azsphere_config* CMake function is called to generate the azsphere_configure_tools and azsphere_configure_api settings.
 
-```cmake
-# Azure Sphere TOOLS_REVISION and TARGET_API_SET set in azsphere_config.txt
-include(cmake/azsphere_config.cmake)
+```makefile
+if (EXISTS "${CMAKE_SOURCE_DIR}/Tools/cmake/azsphere_config.cmake")
+
+    include(Tools/cmake/azsphere_config.cmake)
+    auto_generate_azsphere_config()
+
+else()
+
+    # For information on setting tools revision and target api set see
+    # https://docs.microsoft.com/en-us/azure-sphere/app-development/using-cmake-functions
+
+    azsphere_configure_tools(TOOLS_REVISION "21.07")
+    azsphere_configure_api(TARGET_API_SET "10")
+
+endif()
 ```
 
-The azsphere_config.cmake file contains the following two Azure Sphere configuration commands:
+For production applications, remove this block and replace it with the following CMake commands.
 
-```cmake
-azsphere_configure_tools(TOOLS_REVISION "nn.nn")
-azsphere_configure_api(TARGET_API_SET "nn")
+```makefile
+    azsphere_configure_tools(TOOLS_REVISION "<YOUR_TOOLS_VERSION>")
+    azsphere_configure_api(TARGET_API_SET "<THE_TARGET_API_SET_YOU_ARE_TESTING_AGAINST")
 ```
-
-Follow these steps to run the update_config tool:
-
-1. Open command prompt
-1. Navigate to the AzureSphereDevX.Examples folder
-1. Run the tool.
-  ```PowerShell
-  pwsh .\tools\build-tools\update_config.ps1
-  ```
 
 ## Build All
 
