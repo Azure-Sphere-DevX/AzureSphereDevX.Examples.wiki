@@ -1,4 +1,4 @@
-# Sending messages to Azure IoT Huh and IoT Central
+# Sending messages to Azure IoT Hub and IoT Central
 
 ---
 
