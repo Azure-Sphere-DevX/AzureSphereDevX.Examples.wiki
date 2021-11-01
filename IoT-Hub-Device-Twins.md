@@ -22,12 +22,12 @@ Device twin types
 
 ```c
 typedef enum {
-	DX_TYPE_UNKNOWN = 0,
-	DX_TYPE_BOOL = 1,
-	DX_TYPE_FLOAT = 2,
-	DX_TYPE_DOUBLE = 3,
-	DX_TYPE_INT = 4,
-	DX_TYPE_STRING = 5
+    DX_TYPE_UNKNOWN = 0,
+    DX_TYPE_BOOL = 1,
+    DX_TYPE_FLOAT = 2,
+    DX_TYPE_DOUBLE = 3,
+    DX_TYPE_INT = 4,
+    DX_TYPE_STRING = 5
 } DX_DEVICE_TWIN_TYPE;
 ```
 
@@ -36,9 +36,9 @@ Device twin acknowledgment codes
 ```c
 typedef enum
 {
-	DX_DEVICE_TWIN_COMPLETED = 200,
-	DX_DEVICE_TWIN_ERROR = 500,
-	DX_DEVICE_TWIN_INVALID = 404
+    DX_DEVICE_TWIN_COMPLETED = 200,
+    DX_DEVICE_TWIN_ERROR = 500,
+    DX_DEVICE_TWIN_INVALID = 404
 } DX_DEVICE_TWIN_RESPONSE_CODE;
 ```
 
@@ -61,12 +61,12 @@ Device twin context structure.
 
 ```c
 typedef struct _deviceTwinBinding {
-	const char* twinProperty;
-	void* twinState;
-	int twinVersion;
-	bool twinStateUpdated;
-	DX_DEVICE_TWIN_TYPE twinType;
-	void (*handler)(struct _deviceTwinBinding* deviceTwinBinding);
+    const char* twinProperty;
+    void* twinState;
+    int twinVersion;
+    bool twinStateUpdated;
+    DX_DEVICE_TWIN_TYPE twinType;
+    void (*handler)(struct _deviceTwinBinding* deviceTwinBinding);
 } DX_DEVICE_TWIN_BINDING;
 ```
 
@@ -136,6 +136,48 @@ static void DeviceTwinSetTemperatureHandler(DX_DEVICE_TWIN_BINDING* deviceTwinBi
     }
     else {
         dx_deviceTwinAckDesiredState(deviceTwinBinding, deviceTwinBinding->twinState, DX_DEVICE_TWIN_ERROR);
+    }
+}
+```
+
+### Set a HVAC panel message
+
+```c
+static char display_panel_message[64];
+```
+
+```c
+static DX_DEVICE_TWIN_BINDING dt_hvac_panel_message = {
+    .propertyName = "HvacPanelMessage",
+    .twinType = DX_DEVICE_TWIN_STRING,
+    .handler = dt_set_panel_message_handler
+};
+```
+
+> A reference to the string is passed that is available only for the lifetime of the callback.
+
+```c
+// This device twin callback demonstrates how to manage device twins of type string.
+// A reference to the string is passed that is available only for the lifetime of the callback.
+// You must copy to a global char array to preserve the string outside of the callback.
+// As strings are arbitrary length on a constrained device this gives you, the developer, control of memory allocation.
+static void dt_set_panel_message_handler(DX_DEVICE_TWIN_BINDING *deviceTwinBinding)
+{
+    char *panel_message = (char *)deviceTwinBinding->propertyValue;
+
+    // Is the message size less than the destination buffer size and printable characters
+    if (strlen(panel_message) < sizeof(display_panel_message) && dx_isStringPrintable(panel_message))
+    {
+        strncpy(display_panel_message, panel_message, sizeof(display_panel_message));
+        dx_Log_Debug("Virtual HVAC Display Panel Message: %s\n", display_panel_message);
+        // IoT Plug and Play acknowledge completed
+        dx_deviceTwinAckDesiredValue(deviceTwinBinding, deviceTwinBinding->propertyValue, DX_DEVICE_TWIN_RESPONSE_COMPLETED);
+    }
+    else
+    {
+        dx_Log_Debug("Local copy failed. String too long or invalid data\n");
+        // IoT Plug and Play acknowledge error
+        dx_deviceTwinAckDesiredValue(deviceTwinBinding, deviceTwinBinding->propertyValue, DX_DEVICE_TWIN_RESPONSE_ERROR);
     }
 }
 ```
