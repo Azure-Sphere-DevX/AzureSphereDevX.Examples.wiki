@@ -154,11 +154,11 @@ static DX_DEVICE_TWIN_BINDING dt_hvac_panel_message = {
 };
 ```
 
-> A reference to the string is passed that is available only for the lifetime of the callback.
+> A reference to the device twin string is only available for the lifetime of the callback.
 
 ```c
 // This device twin callback demonstrates how to manage device twins of type string.
-// A reference to the string is passed that is available only for the lifetime of the callback.
+// A reference to the device twin string is only available for the lifetime of the callback.
 // You must copy to a global char array to preserve the string outside of the callback.
 // As strings are arbitrary length on a constrained device this gives you, the developer, control of memory allocation.
 static void dt_set_panel_message_handler(DX_DEVICE_TWIN_BINDING *deviceTwinBinding)
