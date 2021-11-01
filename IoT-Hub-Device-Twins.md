@@ -16,6 +16,48 @@
 
 ---
 
+## Binding
+
+Device twin bidning.
+
+```c
+typedef struct _deviceTwinBinding {
+    const char* twinProperty;
+    void* twinState;
+    int twinVersion;
+    bool twinStateUpdated;
+    DX_DEVICE_TWIN_TYPE twinType;
+    void (*handler)(struct _deviceTwinBinding* deviceTwinBinding);
+} DX_DEVICE_TWIN_BINDING;
+```
+
+---
+
+## Binding Functions
+
+```c
+bool dx_deviceTwinAckDesiredState(DX_DEVICE_TWIN_BINDING* deviceTwinBinding, void* state, DX_DEVICE_TWIN_RESPONSE_CODE statusCode);
+bool dx_deviceTwinReportState(DX_DEVICE_TWIN_BINDING* deviceTwinBinding, void* state);
+void dx_deviceTwinSubscribe(DX_DEVICE_TWIN_BINDING* deviceTwins[], size_t deviceTwinCount);
+void dx_deviceTwinUnsubscribe(void);
+```
+
+---
+
+## Binding handler
+
+```c
+void (*handler)(struct _deviceTwinBinding* deviceTwinBinding)
+```
+
+Example.
+
+```c
+void device_twin_handler(DX_DEVICE_TWIN_BINDING *deviceTwinBinding);
+```
+
+---
+
 ## Enums
 
 Device twin types
@@ -43,34 +85,6 @@ typedef enum
 ```
 
 ---
-
-## Functions
-
-```c
-bool dx_deviceTwinAckDesiredState(DX_DEVICE_TWIN_BINDING* deviceTwinBinding, void* state, DX_DEVICE_TWIN_RESPONSE_CODE statusCode);
-bool dx_deviceTwinReportState(DX_DEVICE_TWIN_BINDING* deviceTwinBinding, void* state);
-void dx_deviceTwinSubscribe(DX_DEVICE_TWIN_BINDING* deviceTwins[], size_t deviceTwinCount);
-void dx_deviceTwinUnsubscribe(void);
-```
-
----
-
-## Structures
-
-Device twin context structure.
-
-```c
-typedef struct _deviceTwinBinding {
-    const char* twinProperty;
-    void* twinState;
-    int twinVersion;
-    bool twinStateUpdated;
-    DX_DEVICE_TWIN_TYPE twinType;
-    void (*handler)(struct _deviceTwinBinding* deviceTwinBinding);
-} DX_DEVICE_TWIN_BINDING;
-```
-
-----
 
 ## Usage
 
