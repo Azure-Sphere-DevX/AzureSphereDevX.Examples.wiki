@@ -64,12 +64,13 @@ Device twin types
 
 ```c
 typedef enum {
-    DX_TYPE_UNKNOWN = 0,
-    DX_TYPE_BOOL = 1,
-    DX_TYPE_FLOAT = 2,
-    DX_TYPE_DOUBLE = 3,
-    DX_TYPE_INT = 4,
-    DX_TYPE_STRING = 5
+    DX_DEVICE_TWIN_UNKNOWN = 0,
+    DX_DEVICE_TWIN_BOOL = 1,
+    DX_DEVICE_TWIN_FLOAT = 2,
+    DX_DEVICE_TWIN_DOUBLE = 3,
+    DX_DEVICE_TWIN_INT = 4,
+    DX_DEVICE_TWIN_STRING = 5,
+    DX_DEVICE_TWIN_JSON_OBJECT = 6
 } DX_DEVICE_TWIN_TYPE;
 ```
 
@@ -246,6 +247,8 @@ The device twin bindings set is closed in the **ClosePeripheralsAndHandlers** fu
 dx_deviceTwinUnsubscribe();
 ```
 
-## Working Example
+## Working Examples
 
-[Direct methods example](https://github.com/gloveboxes/AzureSphereDevX/tree/master/examples/direct_methods)
+[Direct methods example](https://github.com/Azure-Sphere-DevX/AzureSphereDevX.Examples/tree/master/device_twins)
+
+[Direct methods example Json Object](https://github.com/Azure-Sphere-DevX/AzureSphereDevX.Examples/tree/master/device_twins_json_object)
