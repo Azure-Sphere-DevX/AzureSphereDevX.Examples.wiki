@@ -11,13 +11,13 @@
 ## Functions
 
 ```c
-EventLoop* dx_timerGetEventLoop(void);
-bool dx_timerChange(DX_TIMER_BINDING* timer, const struct timespec* period);
-bool dx_timerOneShotSet(DX_TIMER_BINDING* timer, const struct timespec* delay);
-bool dx_timerStart(DX_TIMER_BINDING* timer);
-void dx_timerSetStart(DX_TIMER_BINDING* timerSet[], size_t timerCount);
-void dx_timerSetStop(DX_TIMER_BINDING* timerSet[], size_t timerCount);
-void dx_timerStop(DX_TIMER_BINDING* timer);
+EventLoop *dx_timerGetEventLoop(void);
+bool dx_timerChange(DX_TIMER_BINDING *timer, const struct timespec *period);
+bool dx_timerOneShotSet(DX_TIMER_BINDING *timer, const struct timespec *delay);
+bool dx_timerStart(DX_TIMER_BINDING *timer);
+void dx_timerSetStart(DX_TIMER_BINDING *timerSet[], size_t timerCount);
+void dx_timerSetStop(DX_TIMER_BINDING *timerSet[], size_t timerCount);
+void dx_timerStop(DX_TIMER_BINDING *timer);
 void dx_timerEventLoopStop(void);
 ```
 
@@ -29,11 +29,21 @@ GPIO context structure.
 
 ```c
 typedef struct {
-	void (*handler)(EventLoopTimer* timer);
-	struct timespec period;
-	EventLoopTimer* eventLoopTimer;
-	const char* name;
+    void (*handler)(EventLoopTimer *timer);
+    struct timespec period;  // Deprecated
+    struct timespec *delay;
+    struct timespec *repeat;
+    EventLoopTimer *eventLoopTimer;
+    const char *name;
 } DX_TIMER_BINDING;
+```
+
+## Macros
+
+```c
+DX_TIMER_HANDLER(name)
+DX_TIMER_HANDLER_END
+DX_DECLARE_TIMER_HANDLER(name)
 ```
 
 ---
@@ -55,16 +65,17 @@ Event timers generate events that are bound to handler functions, which implemen
 
 ### Periodic timers
 
-The application declares a periodic **measureSensorTimer** event timer. When initialized, this timer will trigger every 6 seconds calling the **MeasureSensorHandler** handler function.
+The application declares a repeating **measureSensorTimer** event timer that expires every 6 seconds. When the timer expires, the **MeasureSensorHandler** handler function is called.
 
 ```c
+// Forward declaration of timer handler
+DX_DECLARE_TIMER_HANDLER(MeasureSensorHandler)
+
 static DX_TIMER measureSensorTimer = {
-    .period = { 6, 0 },
+    .repeat = &(struct timespec){ 6, 0 },
     .name = "measureSensorTimer",
     .handler = MeasureSensorHandler };
 ```
-
-The **MeasureSensorHandler** function is called when the **measureSensorTimer** timer triggers.
 
 The MeasureSensorHandler function will read the environment sensor, format the data into a JSON string, display the JSON data on the **Output** tab, and then send the telemetry to Azure IoT Hub.
 
@@ -72,39 +83,36 @@ The MeasureSensorHandler function will read the environment sensor, format the d
 /// <summary>
 /// Read sensor and send to Azure IoT
 /// </summary>
-static void MeasureSensorHandler(EventLoopTimer* eventLoopTimer)
+static DX_TIMER_HANDLER(MeasureSensorHandler))
 {
     static int msgId = 0;
     static DX_ENVIRONMENT environment;
 
-    if (ConsumeEventLoopTimerEvent(eventLoopTimer) != 0)
-    {
-        dx_terminate(ExitCode_ConsumeEventLoopTimeEvent);
-        return;
-    }
-
     if (dx_readTelemetry(&environment) &&
-    	snprintf(msgBuffer, JSON_MESSAGE_BYTES, msgTemplate,
-    		environment.temperature, environment.humidity, environment.pressure, msgId++) > 0)
+        snprintf(msgBuffer, JSON_MESSAGE_BYTES, msgTemplate,
+            environment.temperature, environment.humidity, environment.pressure, msgId++) > 0)
     {
-    	Log_Debug("%s\n", msgBuffer);
-    	dx_azureMsgSendWithProperties(msgBuffer, telemetryMessageProperties, NELEMS(telemetryMessageProperties));
+        Log_Debug("%s\n", msgBuffer);
+        dx_azureMsgSendWithProperties(msgBuffer, telemetryMessageProperties, NELEMS(telemetryMessageProperties));
     }
 }
+DX_TIMER_HANDLER_END 
 ```
 
 ### Oneshot timers
 
-The sample declares a oneshot event timer. You can either declare a period of zero **.period = { 0, 0 }**, or don't declare the period which will default to a zero seconds. This timer will trigger when the oneshot timer is set and will call oneShotHandler handler function.
+The sample declares a oneshot event timer. This timer will trigger when the oneshot delay timer expires. When the timer expires the oneShotHandler handler function is called.
 
 ```c
-// a timer with no period specified or a zero period are initialized as oneshot timers
-static DX_TIMER oneShotTimer = {.name = "oneShotTimer", .handler = oneShotHandler };
+// Forward declaration of timer handler
+DX_DECLARE_TIMER_HANDLER(oneShotHandler)
+
+static DX_TIMER oneShotTimer = {.delay = &(struct timespec){ 2 , 0}, .name = "oneShotTimer", .handler = oneShotHandler };
 ```
 
-### Setting the oneshot timer
+### Starting the oneshot timer
 
-The following is an example of setting the oneshot timer. In this example, the oneshot timer will trigger after 2.5 seconds.
+The following is an example of setting the oneshot timer.
 
 ```c
 /// <summary>
@@ -113,8 +121,6 @@ The following is an example of setting the oneshot timer. In this example, the o
 static void InitPeripheralsAndHandlers(void)
 {
     dx_timerSetStart(timerSet, NELEMS(timerSet));
-    // set the oneshot timer to fire
-    dx_timerOneShotSet(&oneShotTimer, &(struct timespec){2, 500 * oneMS});
 }
 ```
 
@@ -126,13 +132,12 @@ The following example shows the oneshot timer handler. In this example the last 
 /// <summary>
 /// One shot timer handler example
 /// </summary>
-static void oneShotHandler(EventLoopTimer* eventLoopTimer) {
-    if (ConsumeEventLoopTimerEvent(eventLoopTimer) != 0) {
-        dx_terminate(DX_ExitCode_ConsumeEventLoopTimeEvent);
-        return;
-    }
+static DX_TIMER_HANDLER(oneShotHandler) 
+{
     Log_Debug("Hello from the oneshot timer. Reloading the oneshot timer period\n");
+
     // The oneshot timer will trigger again in 2.5 seconds
     dx_timerOneShotSet(&oneShotTimer, &(struct timespec){2, 500 * oneMS}); 
 }
+DX_TIMER_HANDLER_END 
 ```
