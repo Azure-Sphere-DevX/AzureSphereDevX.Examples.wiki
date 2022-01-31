@@ -36,8 +36,6 @@ typedef enum
 ```c
 void dx_directMethodUnsubscribe(void);
 void dx_directMethodSubscribe(DX_DIRECT_METHOD_BINDING* directMethods[], size_t directMethodCount);
-int dx__deviceDirectMethodCallbackHandler(const char* method_name, const unsigned char* payload, size_t payloadSize,
-	unsigned char** responsePayload, size_t* responsePayloadSize, void* userContextCallback);
 ```
 
 ---
@@ -48,9 +46,18 @@ Direct method context structure.
 
 ```c
 typedef struct _directMethodBinding {
-	const char* methodName;
-	DX_DIRECT_METHOD_RESPONSE_CODE(*handler)(JSON_Value* json, struct _directMethodBinding* peripheral, char** responseMsg);
+    const char *methodName;
+    DX_DIRECT_METHOD_RESPONSE_CODE (*handler)(JSON_Value *json, struct _directMethodBinding *peripheral, char **responseMsg);
+    void *context;
 } DX_DIRECT_METHOD_BINDING;
+```
+
+## Macros
+
+```c
+DX_DIRECT_METHOD_HANDLER(name, json, directMethodBinding, responseMsg)
+DX_DIRECT_METHOD_HANDLER_END
+DX_DECLARE_DIRECT_METHOD_HANDLER(name)
 ```
 
 ---
@@ -90,6 +97,9 @@ A direct method binding maps an IoT Hub direct method command name with a handle
 The following example declares a Direct Method Binding to restart the Azure Sphere. This declaration maps the Azure IoT Hub `RestartDevice` direct method command with a handler function named `RestartDeviceHandler`.
 
 ```c
+// Forward declaration of Direct Method handler
+static DX_DECLARE_DIRECT_METHOD_HANDLER(RestartDeviceHandler);
+
 static DX_DIRECT_METHOD_BINDING dm_restartDevice = {
     .methodName = "RestartDevice",
     .handler = RestartDeviceHandler };
@@ -103,8 +113,7 @@ The following is the implementation of the handler function `RestartDeviceHandle
 /// <summary>
 /// Start Device Power Restart Direct Method 'ResetMethod' integer seconds eg 5
 /// </summary>
-static DX_DIRECT_METHOD_RESPONSE_CODE RestartDeviceHandler(
-    JSON_Value *json, DX_DIRECT_METHOD_BINDING *directMethodBinding, char **responseMsg)
+static DX_DIRECT_METHOD_HANDLER(RestartDeviceHandler, json, directMethodBinding, responseMsg)
 {
     // Allocate and initialize a response message buffer. The
     // calling function is responsible for the freeing memory
@@ -139,6 +148,7 @@ static DX_DIRECT_METHOD_RESPONSE_CODE RestartDeviceHandler(
         return DX_METHOD_FAILED;
     }
 }
+DX_DIRECT_METHOD_HANDLER_END 
 ```
 
 ### Azure Sphere PowerControls capability

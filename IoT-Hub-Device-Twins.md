@@ -89,9 +89,9 @@ typedef enum
 ## Macros
 
 ```c
-#define DX_DEVICE_TWIN_HANDLER(name, deviceTwinBinding)
-#define DX_DEVICE_TWIN_HANDLER_END
-#define DX_DECLARE_DEVICE_TWIN_HANDLER(name)
+DX_DEVICE_TWIN_HANDLER(name, deviceTwinBinding)
+DX_DEVICE_TWIN_HANDLER_END
+DX_DECLARE_DEVICE_TWIN_HANDLER(name)
 ```
 
 ---
@@ -134,7 +134,7 @@ A device twin binding maps a device twin property name with a handler function t
 The following example declares a Device Twin Binding to set the desired room temperature. This declaration maps the Azure IoT Hub `DesiredTemperature` device twin with a handler function named `DeviceTwinSetTemperatureHandler`.
 
 ```c
-// Forward declaration on Device Twin handler
+// Forward declaration of Device Twin handler
 static DX_DECLARE_DEVICE_TWIN_HANDLER(DeviceTwinSetTemperatureHandler);
 
 static DX_DEVICE_TWIN_BINDING dt_desiredTemperature = {
@@ -180,7 +180,7 @@ static char display_panel_message[64];
 ```
 
 ```c
-// Forward declaration on Device Twin handler
+// Forward declaration of Device Twin handler
 static DX_DECLARE_DEVICE_TWIN_HANDLER(dt_set_panel_message_handler);
 
 static DX_DEVICE_TWIN_BINDING dt_hvac_panel_message = {
