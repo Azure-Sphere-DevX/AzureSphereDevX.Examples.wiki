@@ -22,12 +22,13 @@ Device twin bidning.
 
 ```c
 typedef struct _deviceTwinBinding {
-    const char* twinProperty;
-    void* twinState;
-    int twinVersion;
-    bool twinStateUpdated;
+    const char* propertyName;
+    void* propertyValue;
+    int propertyVersion;
+    bool propertyUpdated;
     DX_DEVICE_TWIN_TYPE twinType;
     void (*handler)(struct _deviceTwinBinding* deviceTwinBinding);
+    void *context;
 } DX_DEVICE_TWIN_BINDING;
 ```
 
@@ -64,7 +65,7 @@ Device twin types
 
 ```c
 typedef enum {
-    DX_DEVICE_TWIN_UNKNOWN = 0,
+    DX_TYPE_UNKNOWN = 0,
     DX_DEVICE_TWIN_BOOL = 1,
     DX_DEVICE_TWIN_FLOAT = 2,
     DX_DEVICE_TWIN_DOUBLE = 3,
@@ -79,10 +80,18 @@ Device twin acknowledgment codes
 ```c
 typedef enum
 {
-    DX_DEVICE_TWIN_COMPLETED = 200,
-    DX_DEVICE_TWIN_ERROR = 500,
-    DX_DEVICE_TWIN_INVALID = 404
+    DX_DEVICE_TWIN_RESPONSE_COMPLETED = 200,
+    DX_DEVICE_TWIN_RESPONSE_ERROR = 500,
+    DX_DEVICE_TWIN_REPONSE_INVALID = 404
 } DX_DEVICE_TWIN_RESPONSE_CODE;
+```
+
+## Macros
+
+```c
+#define DX_DEVICE_TWIN_HANDLER(name, deviceTwinBinding)
+#define DX_DEVICE_TWIN_HANDLER_END
+#define DX_DECLARE_DEVICE_TWIN_HANDLER(name)
 ```
 
 ---
@@ -125,10 +134,14 @@ A device twin binding maps a device twin property name with a handler function t
 The following example declares a Device Twin Binding to set the desired room temperature. This declaration maps the Azure IoT Hub `DesiredTemperature` device twin with a handler function named `DeviceTwinSetTemperatureHandler`.
 
 ```c
+// Forward declaration on Device Twin handler
+static DX_DECLARE_DEVICE_TWIN_HANDLER(DeviceTwinSetTemperatureHandler);
+
 static DX_DEVICE_TWIN_BINDING dt_desiredTemperature = {
-    .twinProperty = "DesiredTemperature",
-    .twinType = DX_TYPE_FLOAT,
-    .handler = DeviceTwinSetTemperatureHandler };
+        .propertyName = "DesiredTemperature",
+        .twinType = DX_DEVICE_TWIN_FLOAT,
+        .handler = DeviceTwinSetTemperatureHandler,
+        .context = "DesiredTemperature Object"};
 ```
 
 #### Setting the desired temperature
@@ -141,18 +154,23 @@ The following is the implementation of the handler function `DeviceTwinSetTemper
 /// <summary>
 /// Device Twin Handler to set the desired temperature value
 /// </summary>
-static void DeviceTwinSetTemperatureHandler(DX_DEVICE_TWIN_BINDING* deviceTwinBinding)
+static DX_DEVICE_TWIN_HANDLER(DeviceTwinSetTemperatureHandler, deviceTwinBinding)
 {
     // validate data is sensible range before applying
-    if (deviceTwinBinding->twinType == DX_TYPE_FLOAT && *(float*)deviceTwinBinding->twinState >= -20.0f && *(float*)deviceTwinBinding->twinState <= 80.0f)
+    char* context = (char*)deviceTwinBinding->context;
+    Log_Debug("%s\n", context);
+
+    if (deviceTwinBinding->twinType == DX_DEVICE_TWIN_FLOAT  && *(float*)deviceTwinBinding->propertyValue >= -20.0f && *(float*)deviceTwinBinding->propertyValue <= 80.0f)
     {
-        dx_deviceTwinAckDesiredState(deviceTwinBinding, deviceTwinBinding->twinState, DX_DEVICE_TWIN_COMPLETED);
-        SetHvacStatusColour((int)previous_temperature);
+        dx_deviceTwinAckDesiredValue(deviceTwinBinding, deviceTwinBinding->propertyValue,
+                                     DX_DEVICE_TWIN_RESPONSE_COMPLETED);
+        // SetHvacStatusColour((int)previous_temperature);
     }
     else {
-        dx_deviceTwinAckDesiredState(deviceTwinBinding, deviceTwinBinding->twinState, DX_DEVICE_TWIN_ERROR);
+        dx_deviceTwinAckDesiredValue(deviceTwinBinding, deviceTwinBinding->propertyValue, DX_DEVICE_TWIN_RESPONSE_ERROR);
     }
 }
+DX_DEVICE_TWIN_HANDLER_END
 ```
 
 ### Set a HVAC panel message
@@ -162,6 +180,9 @@ static char display_panel_message[64];
 ```
 
 ```c
+// Forward declaration on Device Twin handler
+static DX_DECLARE_DEVICE_TWIN_HANDLER(dt_set_panel_message_handler);
+
 static DX_DEVICE_TWIN_BINDING dt_hvac_panel_message = {
     .propertyName = "HvacPanelMessage",
     .twinType = DX_DEVICE_TWIN_STRING,
@@ -176,7 +197,7 @@ static DX_DEVICE_TWIN_BINDING dt_hvac_panel_message = {
 // A reference to the device twin string is only available for the lifetime of the callback.
 // You must copy to a global char array to preserve the string outside of the callback.
 // As strings are arbitrary length on a constrained device this gives you, the developer, control of memory allocation.
-static void dt_set_panel_message_handler(DX_DEVICE_TWIN_BINDING *deviceTwinBinding)
+static DX_DEVICE_TWIN_HANDLER(dt_set_panel_message_handler, deviceTwinBinding)
 {
     char *panel_message = (char *)deviceTwinBinding->propertyValue;
 
@@ -195,6 +216,7 @@ static void dt_set_panel_message_handler(DX_DEVICE_TWIN_BINDING *deviceTwinBindi
         dx_deviceTwinAckDesiredValue(deviceTwinBinding, deviceTwinBinding->propertyValue, DX_DEVICE_TWIN_RESPONSE_ERROR);
     }
 }
+DX_DEVICE_TWIN_HANDLER_END
 ```
 
 ### Reporting the current HVAC operating mode
@@ -213,14 +235,14 @@ The following example declares a **ReportedHvacState** device twin property of t
 
 ```c
 static DX_DEVICE_TWIN_BINDING dt_reportedHvacState = {
-    .twinProperty = "ReportedHvacState",
-    .twinType = DX_TYPE_STRING };
+    .propertyName = "ReportedHvacState",
+    .twinType = DX_DEVICE_TWIN_STRING };
 ```
 
 The device updates the **ReportedHvacState** property by calling the **dx_deviceTwinReportState** function. You must pass a property of the correct type.
 
 ```c
-dx_deviceTwinReportState(&dt_reportedHvacState, (void*)hvacState[(int)current_led]);
+dx_deviceTwinReportValue(&dt_reportedHvacState, (void*)hvacState[(int)current_led]);
 ```
 
 ### How device twin messages are mapped to handlers
