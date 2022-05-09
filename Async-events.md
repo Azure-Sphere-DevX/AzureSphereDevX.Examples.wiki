@@ -87,7 +87,7 @@ DX_ASYNC_HANDLER_END
 
 ### Initiate an async event
 
-Create a thread, and from the thread call **dx_asyncSend** to trigger the associated async binding callback function to be called.
+Create a thread, and from the thread call **dx_asyncSend** to trigger the associated async binding callback function. The async binding callback function will be called after pending event loop events have completed. The async binding callback function will run on the event loop thread, by default, the main thread.
 
 ```c
 static void *count_thread(void *arg)
