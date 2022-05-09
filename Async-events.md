@@ -103,7 +103,7 @@ static void *count_thread(void *arg)
 
 ### Extended Event Loop Run 
 
-The standard EventLoopRun pattern has been extended to check if there are any pending async events. If there are, then **dx_asyncRunEvents** is called to run the triggered async binding callback functions.
+The standard EventLoopRun pattern has been extended to check for pending async events. If there are pending async events, then **dx_asyncRunEvents** is called to run the pending async binding callback functions.
 
 The 
 
