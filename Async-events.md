@@ -69,7 +69,7 @@ dx_asyncSetInit(asyncSet, NELEMS(asyncSet));
 
 ### Implement your async binding callback
 
-Note, due to the multithreaded locking strategy, you cannot call the **dx_asyncSend** function from an async binding callback function. Marshalling a callback by calling **dx_asyncSend** from an async callback function will result in a deadlock.
+Note, due to the multithreaded locking strategy, you cannot call the **dx_asyncSend** function from an async binding callback function. Calling **dx_asyncSend** from an async callback function will result in a deadlock.
 
 ```c
 DX_ASYNC_HANDLER(async_test_handler, handle)
