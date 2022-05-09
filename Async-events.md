@@ -7,13 +7,42 @@ All Event Loop functions (except EventLoop_Stop Function) must be called from th
 
 ## Example
 
+[async_example](https://github.com/Azure-Sphere-DevX/AzureSphereDevX.Examples/tree/master/async_example)
+
 ## Binding
+
+```c
+typedef struct _asyncBinding {
+    char *name;
+    bool triggered;
+    void *data;
+    void (*handler)(struct _asyncBinding *handle);
+} DX_ASYNC_BINDING;
+```
 
 ## Binding functions
 
+```c
+void dx_asyncInit(DX_ASYNC_BINDING *async);
+void dx_asyncSend(DX_ASYNC_BINDING *binding, void *data);
+void dx_asyncSetInit(DX_ASYNC_BINDING *asyncSet[], size_t asyncCount);
+void dx_asyncRunEvents(void);
+```
+
 ## binding handler
 
-## Structs
+```c
+void name(DX_ASYNC_BINDING *handle)
+```
 
 ## Macros
 
+```c
+#define DX_ASYNC_HANDLER(name, handle)  \
+    void name(DX_ASYNC_BINDING *handle) \
+    {
+
+#define DX_ASYNC_HANDLER_END }
+
+#define DX_DECLARE_ASYNC_HANDLER(name) void name(DX_ASYNC_BINDING *handle)
+```
