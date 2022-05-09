@@ -46,3 +46,27 @@ void name(DX_ASYNC_BINDING *handle)
 
 #define DX_DECLARE_ASYNC_HANDLER(name) void name(DX_ASYNC_BINDING *handle)
 ```
+
+## Usage
+
+### Declare async bindings
+
+```c
+static DX_ASYNC_BINDING async_test = {.name = "async_test", .handler = async_test_handler};
+static DX_ASYNC_BINDING async_test2 = {.name = "async_test2", .handler = async_test2_handler};
+```
+
+### Declare an async binding set
+
+```c
+DX_ASYNC_BINDING *asyncSet[] = {&async_test, &async_test2};
+```
+
+### Initialize the ASYNC_BINDING set
+
+```c
+dx_asyncSetInit(asyncSet, NELEMS(asyncSet));
+```
+
+### Implement your async binding callback
+
