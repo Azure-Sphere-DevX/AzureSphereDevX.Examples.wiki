@@ -61,7 +61,7 @@ static DX_ASYNC_BINDING async_test2 = {.name = "async_test2", .handler = async_t
 DX_ASYNC_BINDING *asyncSet[] = {&async_test, &async_test2};
 ```
 
-### Initialize the ASYNC_BINDING set
+### Initialize the async binding set
 
 ```c
 dx_asyncSetInit(asyncSet, NELEMS(asyncSet));
