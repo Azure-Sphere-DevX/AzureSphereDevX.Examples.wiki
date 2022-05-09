@@ -1,8 +1,8 @@
 # Async Events
 
-Async events enable you to marshal calls from one thread to another for event driven applications. This is essential for multithreaded apps that interact with Event Loop functions and must run on the main thread. Event loop is one of a number of scenarios where you may need to marshal a call from a thread to the main thread. 
+Async events enable you to marshal calls from one thread to another for event driven applications. This is essential for multithreaded apps that interact with Event Loop functions. Event loop is one of a number of scenarios where you may need to marshal a call from a thread to the main thread. 
 
-All Event Loop functions (except EventLoop_Stop Function) **must** be called from the same thread the Event Loop was created on, by default the main thread. Failing to do so, will create undefined, frustratingly difficult to diagnose bugs in your code. You have been warned :)
+All Event Loop functions (except [EventLoop_Stop](https://docs.microsoft.com/en-us/azure-sphere/reference/applibs-reference/applibs-eventloop/struct-eventloop#remarks) Function) **must** be called from the same thread the Event Loop was created on, by default the main thread. Failing to do so, will create undefined, frustratingly difficult to diagnose bugs in your code. You have been warned :)
 
 ## Example
 
