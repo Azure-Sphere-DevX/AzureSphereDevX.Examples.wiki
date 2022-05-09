@@ -86,6 +86,8 @@ DX_ASYNC_HANDLER_END
 
 ### Initiate an async event
 
+Create a thread, and from the thread call **dx_asyncSend** to trigger the async binding callback function to be called.
+
 ```c
 static void *count_thread(void *arg)
 {
