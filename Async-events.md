@@ -70,3 +70,32 @@ dx_asyncSetInit(asyncSet, NELEMS(asyncSet));
 
 ### Implement your async binding callback
 
+```c
+DX_ASYNC_HANDLER(async_test_handler, handle)
+{
+    // Implement task to be run on the main thread.
+
+    int value = *((int *)handle->data);
+    Log_Debug("Data1:%d\n", value);
+
+    // The async event will start a oneshot timer on the same thread as the event loop
+    dx_timerOneShotSet(&tmr_led, &(struct timespec){0,1});
+}
+DX_ASYNC_HANDLER_END
+```
+
+### Initiate an async event
+
+```c
+static void *count_thread(void *arg)
+{
+    int count = 0;
+
+    while (true) {
+        count++;
+        dx_asyncSend(&async_test, (void *)&count);
+        nanosleep(&(struct timespec){0, 20 * ONE_MS}, NULL);
+    }
+    return NULL;
+}
+```
