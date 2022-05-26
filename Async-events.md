@@ -110,7 +110,8 @@ The standard EventLoopRun pattern has been extended to check for pending async e
 The 
 
 ```c
-while (!terminationRequired) {
+while (!terminationRequired) 
+{
     if (asyncEventReady) {
         dx_asyncRunEvents();
     }
