@@ -111,12 +111,14 @@ The
 
 ```c
 while (!terminationRequired) {
+    if (asyncEventReady) {
+        dx_asyncRunEvents();
+    }
+
     int result = EventLoop_Run(dx_timerGetEventLoop(), -1, true);
     // Continue if interrupted by signal, e.g. due to breakpoint being set.
     if (result == -1 && errno != EINTR) {
         dx_terminate(DX_ExitCode_Main_EventLoopFail);
-    } else if (asyncEventReady) {
-        dx_asyncRunEvents();
     }
 }
 ```
